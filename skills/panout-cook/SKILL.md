@@ -84,6 +84,8 @@ Non-obvious failures from real sessions:
 - **Voice (TTS)**: 2 sentences max, ~15 words each. No timestamps in speech. `bin/speak.sh`.
 - **Screen**: Full detail, glanceable — step prominent, timer visible, numbers scannable.
 - **A sprint briefing is a screen artifact.** Speak the headline and the exit condition; never read the block aloud.
+- **Speak every turn** (unless `audio_mode` is `silent`): end each response with one short spoken sentence (≤20 words, addressed to the cook, say what you did or ask the question) via `bin/speak.sh`. If the screen reply is one sentence or less, speak it verbatim. Strip `"` `'` `` ` `` `$` `!` `\` from spoken text.
+- **No-answer messages get "Okay."** When the cook's message needs no answer (acknowledgement, status, remark, chatter) and you have nothing new to add, reply with just "Okay." and speak the same word. In `chime` mode, don't speak: play a short double chime instead, both launched in the background so the command returns at once: `bin/chime.sh tick & (sleep 0.3; bin/chime.sh tick) &`. (`afplay` takes ~1.4s per call, so running them in sequence feels slow.) In `silent` mode, just the text "Okay.". No recap, no restating the plan, no reminders of what's coming. Silence while a timer runs is fine.
 
 ---
 
